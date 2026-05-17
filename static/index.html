@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 知识库助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 RAG 助手</h1>
+            </div>
+            
+            <div class="stats-card">
+                <h3>知识库统计</h3>
+                <div class="stat-item">
+                    <span class="stat-label">📄 文档数</span>
+                    <span class="stat-value" id="stat-docs">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📝 段落数</span>
+                    <span class="stat-value" id="stat-paragraphs">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🔤 词汇量</span>
+                    <span class="stat-value" id="stat-words">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📖 词典大小</span>
+                    <span class="stat-value" id="stat-vocab">0</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <button class="btn btn-primary btn-block" id="new-chat-btn">
+                    ✨ 新建对话
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>📁 对话历史</h3>
+                <div class="conversation-list" id="conversation-list">
+                    <div class="empty-state">暂无对话</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>📂 文档管理</h3>
+                <div class="upload-section">
+                    <label class="upload-btn">
+                        <input type="file" id="file-input" accept=".txt,.md,.markdown" multiple hidden>
+                        📤 上传文档
+                    </label>
+                    <div class="upload-hint">支持 .txt, .md 文件</div>
+                </div>
+                <div class="document-list" id="document-list">
+                    <div class="empty-state">暂无文档</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="chat-header">
+                <div class="current-conversation-title" id="current-title">新对话</div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refresh-stats">🔄 刷新</button>
+                </div>
+            </div>
+
+            <div class="chat-container" id="chat-container">
+                <div class="welcome-screen">
+                    <div class="welcome-icon">🤖</div>
+                    <h2>欢迎使用 RAG 知识库助手</h2>
+                    <p>上传文档后，您可以向我提问关于文档内容的问题</p>
+                    <div class="feature-list">
+                        <div class="feature">📄 支持 TXT/Markdown 文档</div>
+                        <div class="feature">🔍 智能段落检索</div>
+                        <div class="feature">💬 上下文增强问答</div>
+                        <div class="feature">📊 实时知识库统计</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="输入您的问题..."
+                        rows="1"
+                    ></textarea>
+                    <button class="btn btn-send" id="send-btn">
+                        🚀 发送
+                    </button>
+                </div>
+                <div class="input-hint">
+                    按 Enter 发送，Shift+Enter 换行
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="context-panel" id="context-panel" style="display: none;">
+        <div class="context-header">
+            <h3>📚 参考上下文</h3>
+            <button class="close-btn" id="close-context">×</button>
+        </div>
+        <div class="context-list" id="context-list"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
